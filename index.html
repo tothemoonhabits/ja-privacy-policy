@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--
+  ════════════════════════════════════════════════════════════════════════
+  TO THE MOON — PRIVACY POLICY PAGE
+  ════════════════════════════════════════════════════════════════════════
+  MAINTAINER NOTES
+
+  1. PHASE 2 (COMPETITIONS) WIPE INSTRUCTIONS:
+     Every mention of competitions is wrapped in comment markers:
+
+        <!- - PHASE2-START - ->   ...content...   <!- - PHASE2-END - ->
+
+     and carries the CSS class "p2". When the Compete update ships:
+       a) Search this file for "PHASE2" and delete every marked block
+          (there are 6: one nav link, one summary line, one tier line
+          in §03, one full section, one third-party line, one
+          retention line).
+       b) Optionally delete the "PHASE 2 STYLES" block in the CSS.
+       c) Replace with the live competition terms.
+     Nothing outside the marked blocks references competitions.
+
+  2. PLACEHOLDERS FILLED: effective date June 22, 2026; contact
+     email on page; developer Jesus Legardi. Account
+     deletion is fully in-app and automated via server function
+     (see §10); the contact email remains as a fallback path.
+  ════════════════════════════════════════════════════════════════════════
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プライバシーポリシー — To The Moon</title>
+<meta name="description" content="To The Moonのプライバシーポリシーです。アプリが収集するデータ、その理由、閲覧できる人、ユーザーが管理できる内容を明確に説明します。">
+<!--
+  SELF-HOSTED FONTS (privacy: no visitor data is sent to Google).
+  Place these 5 files in a "fonts" folder next to this HTML file:
+    fonts/Audiowide-Regular.woff2
+    fonts/Poppins-Light.woff2      (weight 300)
+    fonts/Poppins-Regular.woff2    (weight 400)
+    fonts/Poppins-Medium.woff2     (weight 500)
+    fonts/Poppins-SemiBold.woff2   (weight 600)
+  Free download (both fonts are open-license): https://gwfh.mranftl.com
+  (search "Audiowide" and "Poppins", select the weights above, download
+  the woff2 files and rename to match). If a file is missing, the page
+  still works — it falls back to system fonts.
+-->
+<style>
+  @font-face {
+    font-family: "Audiowide";
+    src: url("fonts/Audiowide-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Light.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --void: #050510;
+    --void-2: #0a0a1c;
+    --cyan: #21FEF0;
+    --magenta: #CF70EA;
+    --ink: #E9EBF4;
+    --dim: #9BA1B8;
+    --faint: #6A7088;
+    --hairline: rgba(233, 235, 244, 0.10);
+    --card: rgba(255, 255, 255, 0.025);
+    --max: 780px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--ink);
+    font-family: "Poppins", system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 16.5px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── Starfield ─────────────────────────────────────────────── */
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(33, 254, 240, 0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 110%, rgba(207, 112, 234, 0.05), transparent 60%),
+      linear-gradient(180deg, var(--void-2) 0%, var(--void) 35%);
+  }
+  .stars, .stars-2 {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-repeat: repeat;
+  }
+  .stars {
+    background-image:
+      radial-gradient(1.4px 1.4px at 25px 35px, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1px 1px at 110px 90px, rgba(33,254,240,0.8), transparent),
+      radial-gradient(1.2px 1.2px at 200px 160px, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 320px 60px, rgba(255,255,255,0.55), transparent),
+      radial-gradient(1.3px 1.3px at 410px 220px, rgba(207,112,234,0.75), transparent),
+      radial-gradient(1px 1px at 60px 250px, rgba(255,255,255,0.6), transparent);
+    background-size: 480px 300px;
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }
+  .stars-2 {
+    background-image:
+      radial-gradient(0.8px 0.8px at 80px 120px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(0.7px 0.7px at 240px 40px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(0.9px 0.9px at 360px 180px, rgba(33,254,240,0.45), transparent),
+      radial-gradient(0.7px 0.7px at 150px 260px, rgba(255,255,255,0.35), transparent),
+      radial-gradient(0.8px 0.8px at 430px 100px, rgba(207,112,234,0.4), transparent);
+    background-size: 520px 320px;
+    animation: twinkle 9s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.55; }
+    to   { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stars, .stars-2 { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ── Layout shell ──────────────────────────────────────────── */
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 28px 120px;
+  }
+
+  /* ── Hero ──────────────────────────────────────────────────── */
+  header {
+    padding: 110px 0 64px;
+    text-align: center;
+  }
+  .brand {
+    font-family: "Audiowide", sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(33, 254, 240, 0.45);
+  }
+  h1 {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 400;
+    font-size: clamp(34px, 6vw, 54px);
+    margin: 22px 0 18px;
+    letter-spacing: 0.02em;
+    background: linear-gradient(92deg, var(--cyan) 10%, #d9faff 50%, var(--magenta) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    color: var(--dim);
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 16px;
+  }
+  .effective {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 7px 18px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+  .effective strong { color: var(--ink); font-weight: 500; }
+
+  /* ── Table of contents ─────────────────────────────────────── */
+  nav.toc {
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    background: var(--card);
+    padding: 26px 30px;
+    margin-bottom: 80px;
+    backdrop-filter: blur(6px);
+  }
+  nav.toc h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 14px;
+  }
+  nav.toc ol {
+    list-style: none;
+    columns: 2;
+    column-gap: 36px;
+  }
+  nav.toc li { break-inside: avoid; margin-bottom: 6px; }
+  nav.toc a {
+    color: var(--dim);
+    text-decoration: none;
+    font-size: 14.5px;
+    transition: color 0.2s;
+  }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--cyan); }
+  nav.toc a .n {
+    color: var(--cyan);
+    font-family: "Audiowide", sans-serif;
+    font-size: 11px;
+    margin-right: 9px;
+    opacity: 0.85;
+  }
+  @media (max-width: 560px) { nav.toc ol { columns: 1; } }
+
+  /* ── Journey trail spine ───────────────────────────────────── */
+  main { position: relative; }
+  main::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg,
+      rgba(33,254,240,0.55) 0%,
+      rgba(33,254,240,0.18) 55%,
+      rgba(207,112,234,0.35) 100%);
+  }
+  @media (max-width: 900px) { main::before { display: none; } }
+
+  section { margin-bottom: 76px; position: relative; }
+  section::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    top: 14px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--void);
+    border: 1.5px solid var(--cyan);
+    box-shadow: 0 0 10px rgba(33, 254, 240, 0.5);
+  }
+  @media (max-width: 900px) { section::before { display: none; } }
+
+  .eyebrow {
+    font-family: "Audiowide", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h2.title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: 0.01em;
+    margin-bottom: 18px;
+    color: #fff;
+  }
+  h3 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 16.5px;
+    color: var(--cyan);
+    margin: 30px 0 10px;
+  }
+  p { margin-bottom: 16px; color: var(--ink); }
+  p.muted { color: var(--dim); font-size: 15px; }
+  strong { font-weight: 500; color: #fff; }
+  a.inline { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(33,254,240,0.3); }
+  a.inline:hover { border-bottom-color: var(--cyan); }
+
+  ul.data {
+    list-style: none;
+    margin: 0 0 18px;
+  }
+  ul.data li {
+    padding: 12px 0 12px 26px;
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+    color: var(--ink);
+  }
+  ul.data li:last-child { border-bottom: none; }
+  ul.data li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    font-size: 9px;
+    color: var(--cyan);
+    opacity: 0.8;
+  }
+  ul.data li b {
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .divider {
+    height: 1px;
+    margin: 26px 0;
+    background: linear-gradient(90deg, transparent, var(--hairline) 20%, var(--hairline) 80%, transparent);
+  }
+
+  .note {
+    border-left: 2px solid var(--cyan);
+    background: rgba(33, 254, 240, 0.045);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 22px 0;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  /* ── PHASE 2 STYLES (safe to delete with the Phase 2 blocks) ── */
+  .p2 {
+    border: 1px dashed rgba(207, 112, 234, 0.55);
+    background: rgba(207, 112, 234, 0.05);
+    border-radius: 16px;
+    padding: 30px 30px 22px;
+  }
+  .p2 section, section.p2 { margin-bottom: 0; }
+  section.p2::before {
+    border-color: var(--magenta);
+    box-shadow: 0 0 10px rgba(207, 112, 234, 0.55);
+  }
+  .p2 .eyebrow, .p2 h3 { color: var(--magenta); }
+  .p2 ul.data li::before { color: var(--magenta); }
+  .badge-upcoming {
+    display: inline-block;
+    font-family: "Audiowide", sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--void);
+    background: linear-gradient(92deg, var(--magenta), #e9a8f8);
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .p2-inline {
+    color: var(--magenta);
+    font-weight: 400;
+  }
+  /* ── END PHASE 2 STYLES ── */
+
+  footer {
+    border-top: 1px solid var(--hairline);
+    margin-top: 40px;
+    padding-top: 38px;
+    text-align: center;
+    color: var(--faint);
+    font-size: 13.5px;
+  }
+  footer .brand { font-size: 12px; display: block; margin-bottom: 12px; }
+  footer a { color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+  footer a:hover { color: var(--cyan); }
+
+  ::selection { background: rgba(33, 254, 240, 0.25); }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+<div class="stars-2" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">To The Moon</div>
+    <h1>プライバシーポリシー</h1>
+    <p class="hero-sub">アプリが収集するデータ、その理由、閲覧できる人、そしてあなたが管理できる内容を明確に説明します。ここに記載されていないデータは収集しません。</p>
+    <div class="effective">施行日：<strong>2026年6月22日</strong></div>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#s1"><span class="n">01</span>運営者と適用範囲</a></li>
+      <li><a href="#s2"><span class="n">02</span>要点</a></li>
+      <li><a href="#s3"><span class="n">03</span>収集するデータ</a></li>
+      <li><a href="#s4"><span class="n">04</span>データの利用目的</a></li>
+      <li><a href="#s5"><span class="n">05</span>他のユーザーに見える情報と選択肢</a></li>
+      <!-- PHASE2-START : nav link — delete this <li> when Compete ships -->
+      <li><a href="#s6"><span class="n">06</span>対戦<span class="p2-inline">（近日提供予定）</span></a></li>
+      <!-- PHASE2-END -->
+      <li><a href="#s7"><span class="n">07</span>利用しているサービス</a></li>
+      <li><a href="#s8"><span class="n">08</span>写真とファイル保存</a></li>
+      <li><a href="#s9"><span class="n">09</span>通知とリマインダー</a></li>
+      <li><a href="#s10"><span class="n">10</span>保管と削除</a></li>
+      <li><a href="#s11"><span class="n">11</span>お子様の利用</a></li>
+      <li><a href="#s12"><span class="n">12</span>セキュリティ</a></li>
+      <li><a href="#s13"><span class="n">13</span>本ポリシーの変更</a></li>
+      <li><a href="#s14"><span class="n">14</span>お問い合わせ</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- ═══════════ 01 ═══════════ -->
+    <section id="s1">
+      <div class="eyebrow">セクション 01</div>
+      <h2 class="title">運営者と本ポリシーの対象</h2>
+      <p>To The Moonは、<strong>Jesus Legardi</strong>（以下「当方」「私たち」「To The Moonチーム」といいます）が運営する個人向け習慣記録アプリです。本ポリシーは、To The MoonのiOSアプリ、ウィジェット、通知に適用されます。</p>
+      <p>私たちの考え方はシンプルです。<strong>To The Moonは、プライベートな規律のためのシステムです。</strong>習慣、ポイント、燃料、記録、メモ、旅は、あなた自身のためにあります。将来のアップデートで友達機能や対戦機能が提供される場合も、公開する情報はあなたが完全に管理できます。私たちは、アプリを動作させ、デバイス間で同期するために必要なデータのみを収集し、本書に記載されていないデータは収集しません。データを販売することも、広告を表示することもありません。</p>
+    </section>
+
+    <!-- ═══════════ 02 ═══════════ -->
+    <section id="s2">
+      <div class="eyebrow">セクション 02</div>
+      <h2 class="title">要点</h2>
+      <ul class="data">
+        <li><b>習慣データは非公開です。</b>習慣、記録、ポイント、燃料、週ごとの記録、メモ、写真、旅はあなたのアカウントに紐づき、あなたの同意なしに他のユーザーへ表示されることはありません。</li>
+        <li><b>常に公開されるのはユーザー名だけです。</b>名前、プロフィール写真、自己紹介、友達リクエストを受け取れるかどうかなど、その他のプロフィール情報はアプリ内のプライバシー設定で管理できます。完全に非公開にすることもできます。（プライバシー設定は、対戦と友達機能のアップデート提供時に利用可能になります。それまでは、アプリ内の他のユーザーがあなたの個人情報を見ることはありません。）</li>
+        <li><b>データ処理を担う会社は3社です。</b>Apple（サインインと支払い）、Google（Firebase：データベース、ファイル保存、認証、プッシュ通知、およびGoogle Sign-In）、RevenueCat（サブスクリプション管理）です。これ以外の第三者にあなたのデータを提供することはありません。</li>
+        <li><b>支払い情報が当方のサーバーを通ることはありません。</b>購入処理は最初から最後までAppleが行います。当方がカード情報や銀行情報を見ることはなく、誤購入の返金も当方では行えません。</li>
+        <li><b>アカウントはいつでも削除できます。</b>アカウント削除はプロフィール画面に組み込まれており、当方のサーバー上で自動実行されます。削除は永続的で、復元できません。</li>
+        <!-- PHASE2-START : summary line — delete this <li> when Compete ships -->
+        <li><b><span class="p2-inline">対戦機能は今後のアップデートで提供予定です。</span></b>現在、対戦機能はまだリリースされていません。リリースまでは、あなたから対戦データを収集することはなく、存在する対戦関連の基盤はTo The Moonチームだけがアクセス・閲覧でき、他のユーザーには表示されません。</li>
+        <!-- PHASE2-END -->
+      </ul>
+    </section>
+
+    <!-- ═══════════ 03 ═══════════ -->
+    <section id="s3">
+      <div class="eyebrow">セクション 03</div>
+      <h2 class="title">収集するデータ</h2>
+
+      <h3>アカウントと本人識別情報</h3>
+      <ul class="data">
+        <li><b>サインイン認証情報</b>はFirebase Authenticationによって処理されます。これには、Sign in with AppleまたはGoogle Sign-In、および選択したサインイン方法に紐づくメールアドレスが含まれます。</li>
+        <li><b>ユーザー名</b> — アプリ内で使われる公開ハンドルです。常に他のユーザーに表示される唯一のプロフィール情報です。</li>
+        <li><b>その他のプロフィール情報</b> — 表示名、プロフィール写真、自己紹介です。</li>
+      </ul>
+
+      <h3>習慣と進捗データ</h3>
+      <ul class="data">
+        <li><b>習慣リスト</b> — 築く習慣と断つ習慣、およびそれぞれの名前、色、優先度、予定日、時間です。</li>
+        <li><b>記録とスコア</b> — 完了、未達成、未完了の状態、獲得または失ったポイント、ロケット燃料レベル、今週の目標の選択です。</li>
+        <li><b>週ごとの記録</b> — 合計、完了数、未達成数、週の終わり時点の燃料を含む、アーカイブされた週の履歴です。</li>
+        <li><b>メモ</b> — 習慣に添付する通常メモおよびリッチテキスト形式のメモです。習慣削除後にノートへ残すことを選んだメモも含まれます。</li>
+        <li><b>旅のデータ</b> — 旅の進捗、目標、夢の地図のメモと画像、マイルストーンのメモと画像です。</li>
+      </ul>
+
+      <h3>写真</h3>
+      <ul class="data">
+        <li><b>アルバム写真</b>は常にアプリ内カメラで撮影され、完了した習慣に添付されます。<b>夢の地図の画像とマイルストーン画像</b>は写真ライブラリから選択されます（有料プランで利用できる機能です）。当方が受け取るのは、あなたが撮影または選択した個別の写真のみです。アプリが写真ライブラリをスキャン、索引化、一括アップロードすることはありません。</li>
+      </ul>
+
+      <h3>設定と端末データ</h3>
+      <ul class="data">
+        <li><b>アプリ設定</b> — テーマ、色、形、背景モード、並び替え、起動ページ、言語、日付形式、アプリアイコンモードなどのカスタマイズ設定です。アカウントに紐づいて同期されます。</li>
+        <li><b>ウィジェットデータ</b> — 現在の習慣と統計のコピーが、To The Moonのウィジェットだけと共有される保護された領域に端末上で保存されます。ウィジェット経由で端末外へ送信されることはありません。</li>
+        <li><b>プッシュ通知トークン</b> — リマインダーやアプリ更新のお知らせを端末へ届けるための端末トークンです。このトークンは配信先端末を識別するためのもので、通知本文の内容は含みません。</li>
+      </ul>
+
+      <h3>購入</h3>
+      <ul class="data">
+        <li><b>サブスクリプション状態</b> — アカウントが無料プラン、Comfort、Proのどのアクセス権を持つかを示す情報です。AppleのStoreKitとRevenueCatを通じて処理されます。当方が受け取るのは権利情報とレシート情報であり、支払い情報ではありません。</li>
+        <li><b>各プランによるデータ面の違い。</b><b>無料プラン</b>では、習慣記録システム全体と最大3枚までのアルバム写真を利用できます。<b>Comfort</b>ではアルバム上限が365枚になり、写真ライブラリから選択する夢の地図の写真とマイルストーン写真が使えるようになります。<b>Pro</b>では写真制限がなくなり、ソーシャル機能が解除されます<!-- PHASE2-START : tier line — delete this span (and the preceding word "social features" can become "friends and competitions") when Compete ships --><span class="p2-inline"> — これには今後のアップデートで提供予定の友達機能と対戦機能が含まれます。そのアップデートがリリースされるまで、Proはまだ選択可能なプランではなく、対戦データはTo The Moonチームだけがアクセス・閲覧できます</span><!-- PHASE2-END -->。無料トライアルはすべてAppleが管理し、いつでも解約できます。現在の価格と請求期間は、アプリ内のサブスクリプション画面およびApp Storeに常に表示されます。</li>
+      </ul>
+
+      <div class="note">当方は、位置情報、連絡先、閲覧履歴、健康データ、広告識別子を収集しません。また、アプリには広告や第三者分析ネットワークは含まれていません。</div>
+    </section>
+
+    <!-- ═══════════ 04 ═══════════ -->
+    <section id="s4">
+      <div class="eyebrow">セクション 04</div>
+      <h2 class="title">データの利用目的</h2>
+      <p>上記のデータはすべて、アプリ内で確認できる機能に対応しています。</p>
+      <ul class="data">
+        <li><b>トラッカーを動作させるため</b> — 習慣を保存し、ポイントと燃料を計算し、週ごとの記録と旅の進捗を作成します。</li>
+        <li><b>デバイス間で同期するため</b> — アカウントデータをクラウドデータベースに保存し、別の端末でサインインしても習慣、設定、履歴を引き継げるようにします。</li>
+        <li><b>証拠と記憶を残すため</b> — 添付した写真とメモを保存し、アルバム、ノート、旅を維持します。</li>
+        <li><b>リマインダー</b> — 通知設定に従い、習慣の時間、未チェックの日、週の終わりの警告に関する通知を設定します。</li>
+        <li><b>ウィジェット</b> — ホーム画面に今日の習慣と週ごとの統計を表示します。</li>
+        <li><b>購入情報</b> — サブスクリプションプランを確認し、そのプランに含まれる機能を解除します。</li>
+        <li><b>サポートと安全性維持</b> — 報告された問題に対応し、不正利用からサービスを保護します。</li>
+      </ul>
+      <p class="muted">当方は、あなたのデータを広告に使用せず、販売もせず、習慣、メモ、写真の内容をあなたに表示する以外の目的で使用しません。</p>
+      <p><strong>この処理が認められる理由</strong>（EU、英国、および同様の地域の方向けの「法的根拠」）：当方は、あなたが利用登録したサービス（トラッカー、同期、購入）を提供するために必要な場合、通知や添付写真などあなたが自ら選んだ機能に必要な場合、またはサービスを安全に保ち不正利用を防ぐという正当な利益がある場合に、データを処理します。本セクションに記載された目的を超えてデータを処理することはありません。</p>
+    </section>
+
+    <!-- ═══════════ 05 ═══════════ -->
+    <section id="s5">
+      <div class="eyebrow">セクション 05</div>
+      <h2 class="title">他のユーザーに見える情報と選択肢</h2>
+      <p><strong>常に公開：</strong>ユーザー名。他のユーザーがあなたを見つけるために使われる情報であり、非表示にできない唯一のプロフィール項目です。</p>
+      <p><strong>常に非公開：</strong>習慣、記録、ポイント、燃料、週ごとの記録、メモ、証拠写真、アルバム、ノート、旅。これらの内容がアプリ内で他のユーザーに表示されることはありません。</p>
+      <p><strong>あなたが選択：</strong>その他のプロフィール情報は、アプリ内のプライバシー設定で管理されます。</p>
+      <ul class="data">
+        <li><b>プロフィール写真の公開範囲</b> — 全員、友達のみ、非公開。</li>
+        <li><b>名前の公開範囲</b> — 全員、友達のみ、非公開。</li>
+        <li><b>自己紹介の公開範囲</b> — 全員、友達のみ、非公開。</li>
+        <li><b>友達リクエスト</b> — 友達リクエストを受け取るかどうかを選択できます。特定のユーザーをブロックすることもでき、ブロックリストはあなたにだけ表示されます。</li>
+      </ul>
+      <p>プライバシーを最優先する場合は、すべてを「非公開」に設定し、友達リクエストを無効にしてください。そうすると、To The Moon上で見えるあなたの存在はユーザー名だけになります。それはあなたの権利であり、その状態でもアプリは問題なく利用できます。（プライバシー設定は、対戦と友達機能のアップデート提供時に利用可能になります。それまでは、アプリ内の他のユーザーがあなたの個人情報を見ることはありません。）</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PHASE2-START : FULL COMPETITIONS SECTION
+         DELETE FROM HERE TO THE MATCHING PHASE2-END WHEN COMPETE
+         SHIPS, AND REPLACE WITH THE LIVE COMPETITION TERMS.
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="s6" class="p2">
+      <span class="badge-upcoming">今後のアップデート — 現在は未提供</span>
+      <div class="eyebrow">セクション 06</div>
+      <h2 class="title">対戦（今後提供予定）</h2>
+      <p><strong>対戦機能は今後のアップデートで提供予定であり、現在は利用できません。</strong>現在のアプリでは、対戦タブは近日提供予定として表示されており、現時点で対戦プレイはできません。本セクションでは、透明性のため、アップデート公開後に対戦機能で扱われるデータを事前に説明します。</p>
+      <p><strong>対戦アップデートがリリースされるまでは、本セクションに記載されたデータはTo The Moonチームだけがアクセス・閲覧できます。</strong>他のユーザーが見ることはできず、現在の通常利用によってあなたから収集されることもありません。</p>
+
+      <h3>アップデート公開後に対戦機能で扱われる内容</h3>
+      <ul class="data">
+        <li><b>対戦記録</b> — 各対戦に誰が参加しているかをアプリが把握するための、参加者と招待中のユーザーを含む対戦エントリーです。<span class="p2-inline">今後提供予定 — リリースまではTo The Moonチームだけがアクセス・閲覧できます。</span></li>
+        <li><b>対戦招待</b> — 他のユーザーがあなたに対戦招待を送れるようになります。あなたは、プライバシー設定と友達リクエスト設定に従って、承認または拒否できます。<span class="p2-inline">今後提供予定 — リリースまではTo The Moonチームだけがアクセス・閲覧できます。</span></li>
+        <li><b>共有される成績データ</b> — 対戦に参加すると、その対戦に関係する成績（対戦用スコアや達成状況など）が、その対戦の参加者と共有されます。<span class="p2-inline">今後提供予定 — リリースまではTo The Moonチームだけがアクセス・閲覧できます。</span></li>
+        <li><b>グループリスト</b> — グループ対戦モードでは、そのグループの参加者に表示される共有習慣リストを扱います。<span class="p2-inline">今後提供予定 — リリースまではTo The Moonチームだけがアクセス・閲覧できます。</span></li>
+        <li><b>友達</b> — 知っている人を招待し、一緒に対戦するために使う友達リストです。友達関係を成立させるには、双方の操作が必要です。<span class="p2-inline">対戦機能は今後提供予定です — リリースまでは、対戦に関連する友達データはTo The Moonチームだけがアクセス・閲覧できます。</span></li>
+      </ul>
+
+      <p>対戦への参加は、常にあなたが明示的に選択するものです。非公開のトラッカーデータ（習慣、メモ、写真、アルバム、ノート、旅）は引き続き非公開であり、対戦で共有される対象には含まれません。対戦アップデートがリリースされる際には、機能が有効になる前に本ポリシーを最終条件に更新し、本セクションを置き換えます。</p>
+    </section>
+    <!-- ═══════════════════════════════════════════════════════════
+         PHASE2-END : FULL COMPETITIONS SECTION
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- ═══════════ 07 ═══════════ -->
+    <section id="s7">
+      <div class="eyebrow">セクション 07</div>
+      <h2 class="title">利用しているサービス</h2>
+      <p>To The Moonがデータを共有する会社は、特定の役割を持つ3社のみです。その他の第三者があなたのデータを受け取ることはありません。</p>
+      <ul class="data">
+        <li><b>Apple</b> — Sign in with Apple、およびStoreKitを通じたすべての支払い処理。Appleは自社の規約に基づいて支払い情報を処理します。当方がカード情報や銀行情報を受け取ることはありません。</li>
+        <li><b>Google（Firebase）</b> — 中核インフラです。Firebase Authentication（Google Sign-Inを含む）、アカウントデータを保存するFirestoreデータベース、写真用のFirebase Storage、プッシュ通知用のFirebase Cloud Messagingを利用しています。あなたのデータは、Googleのセキュリティおよびコンプライアンス条件に基づき、Googleのクラウドインフラ上に保存されます。</li>
+        <li><b>RevenueCat</b> — サブスクリプション管理。RevenueCatは、あなたのサブスクリプションプランを判定するため、購入レシートとアプリユーザー識別子を受け取ります。AppleとGoogle以外で、あなたのアプリ利用に関するデータを受け取る唯一の会社です。</li>
+      </ul>
+      <!-- PHASE2-START : third-party note — delete this paragraph when Compete ships -->
+      <p class="muted p2-inline" style="border:1px dashed rgba(207,112,234,0.4); border-radius:12px; padding:14px 18px;">今後の対戦アップデートがリリースされても、追加の第三者企業を利用する予定はありません。対戦機能は上記と同じインフラ上で動作します。リリースまでは、すべての対戦データはTo The Moonチームだけがアクセス・閲覧できます。</p>
+      <!-- PHASE2-END -->
+      <p><strong>データの物理的な保存場所：</strong>当方のプロバイダーは、自社のインフラ上にデータを保存します。これには、米国を含むあなたの国以外のサーバーが含まれる場合があります。このようにデータが国境を越えて移転される場合、認められた法的保護措置が適用されます。GoogleはEU・米国データプライバシーフレームワークの認証を受けており、RevenueCatへの移転は、標準契約条項を組み込んだデータ処理契約によって保護されます。</p>
+      <p>法的に求められた場合、または事業譲渡の一環として、データを開示することがあります。その場合でも本ポリシーはあなたのデータに引き続き適用され、変更がある場合は通知します。</p>
+    </section>
+
+    <!-- ═══════════ 08 ═══════════ -->
+    <section id="s8">
+      <div class="eyebrow">セクション 08</div>
+      <h2 class="title">写真とファイル保存</h2>
+      <p>証拠写真、夢の地図の画像、マイルストーン写真は、あなたのアカウントに紐づくパスの下で、アクセス制御されたクラウドストレージ（Firebase Storage）に保存されます。</p>
+      <ul class="data">
+        <li><b>ファイルを追加、変更、削除できるのはあなたのみです。</b>保存先パスへの書き込みアクセスは、サインイン中のあなたのアカウントに限定されます。</li>
+        <li><b>すべてのアクセスには認証が必要です。</b>保存されたファイルは、To The Moonにサインインしたセッションなしではアクセスできません。</li>
+        <li><b>アプリがあなたの写真を他のユーザーに表示することはありません。</b>アルバム、証拠写真、旅の画像は、あなた自身のアカウント内でのみ表示されます。</li>
+      </ul>
+      <p>保存できる写真数はサブスクリプションプランによって異なります。アプリ内で写真を削除すると、ストレージからも削除されます。サブスクリプションプランが下がり、現在の写真数が無料プランまたはComfortの上限を超えている場合でも、写真は安全にアーカイブされ、削除されることはありません。</p>
+    </section>
+
+    <!-- ═══════════ 09 ═══════════ -->
+    <section id="s9">
+      <div class="eyebrow">セクション 09</div>
+      <h2 class="title">通知とリマインダー</h2>
+      <p>通知は、あなたの習慣サイクルを支えるためのものであり、不要な通知を送るためのものではありません。設定に応じて、アプリは習慣の予定時刻、その15分前、前日までに未チェックの習慣がある場合、未解決の習慣によってポイントを失う可能性がある週の終わりの前に通知できます。アプリ更新について通知する場合もあります。</p>
+      <p>リマインダーは端末上でスケジュールされ、一部のお知らせは端末のプッシュトークンを使ってFirebase Cloud Messaging経由で配信されます。通知はアプリ内設定またはiOSの設定からいつでも無効にできます。通知を無効にしても、アプリは引き続き利用できます。</p>
+    </section>
+
+    <!-- ═══════════ 10 ═══════════ -->
+    <section id="s10">
+      <div class="eyebrow">セクション 10</div>
+      <h2 class="title">保管と削除</h2>
+      <p>あなたのデータは、アカウントが存在する限り保管されます。本製品の目的は、記録、証拠、旅というあなたの履歴を残すことにあるためです。</p>
+      <ul class="data">
+        <li><b>アプリ内での削除は永続的です。</b>写真、メモ、習慣、マイルストーンなどのコンテンツをアプリ内で削除すると、当方のサーバーからも削除されます。削除後は、当方を含め誰もアクセスできず、復元もできません。</li>
+        <li><b>ノートの選択。</b>習慣を削除する際、その習慣のメモをノートに残すか、一緒に削除するかを選択できます。</li>
+        <li><b>アカウント削除 — アプリ内。</b>プロフィール画面からアカウントを完全に削除できます。確認すると、サインイン中のアカウントに紐づく安全なサーバープロセスが、データベースとファイルストレージからあなたのデータを削除し、その後認証アカウントを削除します。Sign in with Appleのアカウントでは、この処理の一部としてAppleトークンの取り消しも試みます。削除が完了すると、アプリからサインアウトされます。</li>
+        <li><b>削除される内容。</b>あなたのアカウント配下に保存されたすべてのデータに加え、該当する場合は相互の友達記録やブロック記録など、アカウント外にある関連参照、およびストレージフォルダ内のすべてのファイルが削除されます。</li>
+        <li><b>削除は最終的です。</b>削除されたアカウントは、あなたにも当方にも復元できません。同じメールアドレスとサインイン方法で再登録しても、以前のアカウントとはつながりのない新しいアカウントが作成されます。削除されたアカウントのデータを復元することはできません。</li>
+        <li><b>法令上の保管。</b>会計、不正防止、法令遵守のために特定の記録を保管する必要がある場合、法律で求められる内容を、求められる期間だけ保管します。</li>
+        <li><b>メールで依頼したい場合。</b>アカウントに紐づくメールアドレスから<a class="inline" href="mailto:tothemoonhabits@gmail.com"><strong>tothemoonhabits@gmail.com</strong></a>へ連絡して、アカウント削除を依頼することもできます。</li>
+      </ul>
+      <!-- PHASE2-START : retention note — delete this paragraph when Compete ships -->
+      <p class="muted p2-inline" style="border:1px dashed rgba(207,112,234,0.4); border-radius:12px; padding:14px 18px;">対戦機能は今後のアップデートで提供予定です。対戦データの保管ルールは、機能リリース時に本ポリシーへ追加されます。それまでは、対戦関連データはTo The Moonチームだけがアクセス・閲覧でき、アカウントを削除すると、そのアカウントに紐づく対戦関連の参照も削除されます。</p>
+      <!-- PHASE2-END -->
+    </section>
+
+    <!-- ═══════════ 11 ═══════════ -->
+    <section id="s11">
+      <div class="eyebrow">セクション 11</div>
+      <h2 class="title">お子様の利用</h2>
+      <p>To The Moonは、13歳未満（またはお住まいの地域で定められた最低年齢未満）のお子様を対象としていません。当方は、お子様から個人データを故意に収集することはありません。お子様がアカウントを作成したと思われる場合は、<a class="inline" href="mailto:tothemoonhabits@gmail.com"><strong>tothemoonhabits@gmail.com</strong></a>までご連絡ください。当該アカウントを削除します。</p>
+    </section>
+
+    <!-- ═══════════ 12 ═══════════ -->
+    <section id="s12">
+      <div class="eyebrow">セクション 12</div>
+      <h2 class="title">セキュリティ</h2>
+      <p>あなたのデータは、すべてのリクエストに対する認証、非公開データをあなたのアカウントに限定するサーバー側アクセスルール、そしてセクション07に記載したインフラ提供者の通信および保存時のセキュリティによって保護されています。端末上では、ウィジェットデータはTo The Moonとそのウィジェットだけが利用できる保護された領域に保存されます。</p>
+      <p>どのようなシステムも絶対的な安全を保証することはできません。ただし、あなたの非公開データへのアクセスは設計上制限されており、そもそもリスクにさらされる情報が少なくなるよう、収集するデータを限定しています。</p>
+    </section>
+
+    <!-- ═══════════ 13 ═══════════ -->
+    <section id="s13">
+      <div class="eyebrow">セクション 13</div>
+      <h2 class="title">本ポリシーの変更</h2>
+      <p>今後提供予定の機能を含め、アプリに新しい機能が追加される場合、その機能があなたのデータに影響する前に本ポリシーを更新し、施行日も変更します。</p>
+    </section>
+
+    <!-- ═══════════ 14 ═══════════ -->
+    <section id="s14">
+      <div class="eyebrow">セクション 14</div>
+      <h2 class="title">お問い合わせ</h2>
+      <p>データに関するご質問、ご依頼、ご懸念は、<a class="inline" href="mailto:tothemoonhabits@gmail.com"><strong>tothemoonhabits@gmail.com</strong></a>までご連絡ください。</p>
+      <p class="muted">お住まいの地域のプライバシー法に基づき、あなたにはデータへのアクセス、訂正、エクスポート、削除などの権利が認められる場合があります。ご連絡いただければ、当方はそれらの権利を尊重して対応します。EU、英国、またはデータ保護機関のあるその他の地域にお住まいの場合、その機関へ苦情を申し立てる権利もあります。ただし、その前に当方が問題を解決する機会をいただければ幸いです。</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="brand">To The Moon</span>
+    自分を高めるものを築き、消耗させるものを断つ。<br>
+    <a href="https://tothemoonhabits.github.io/ja-support/">サポート</a> · © Jesus Legardi. 無断転載を禁じます。
+  </footer>
+
+</div>
+
+</body>
+</html>
